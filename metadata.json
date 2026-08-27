@@ -1,0 +1,8 @@
+{
+  "name": "Remix MackyTab",
+  "description": "Manifest V3 Chrome Extension New Tab Dashboard with live bookmarks, tabs drawer, filter search, and customizable themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

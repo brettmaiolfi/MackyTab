@@ -1,0 +1,46 @@
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <h3>No bookmarks found</h3>
+                <p>Try searching with another keyword or click + Add Bookmark to get started.</p>
+              </div>
+            </div>
+
+            <!-- SAVED SESSIONS GALLERY SECTION -->
+            <div class="sessions-dashboard-section hidden" id="sessionsDashboardSection">
+              <div class="sessions-section-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="session-header-badge">SAVED SESSIONS GALLERY</span>
+                  <span style="font-size: 13px; color: var(--text-muted);">Saved Multi-Tab Browser Snapshots</span>
+                </div>
+                <button type="button" id="btnQuickSaveOpenTabsSession" class="macos-btn-action primary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path></svg>
+                  <span>+ Save Current Session</span>
+                </button>
+              </div>
+
+              <div class="sessions-dashboard-grid" id="sessionsDashboardGrid">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Window Resize Corner Handle -->
+        <div class="window-resize-handle" id="resizeHandleFinder" title="Drag to Resize Window"></div>
+      </main>
+
+      <!-- SEPARATE MACOS FINDER WINDOW FOR OPEN TABS & WINDOWS (Default Right Window) -->
+      <section class="macos-finder-window macos-opentabs-window" id="macosOpenTabsWindow">
+        <!-- Open Tabs Window Titlebar -->
+        <div class="macos-titlebar opentabs-titlebar" id="openTabsTitlebar">
+          <!-- Traffic Light Buttons -->
+          <div class="macos-traffic-lights" title="Window Controls">
+            <button class="traffic-light-btn traffic-close" id="btnOpenTabsTrafficClose" title="Close / Hide Open Tabs Window"></button>
+            <button class="traffic-light-btn traffic-minimize" id="btnOpenTabsTrafficMinimize" title="Minimize / Collapse Window"></button>
+            <button class="traffic-light-btn traffic-zoom" id="btnOpenTabsTrafficZoom" title="Toggle Full Desktop Width"></button>
+          </div>
+
+          <!-- Title & Window Info -->
+          <div class="titlebar-nav-group">
+            <div class="titlebar-window-title" id="openTabsWindowTitle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>Open Windows & Browser Tabs</span>

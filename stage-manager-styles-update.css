@@ -1,0 +1,15 @@
+.stagemanager-layout {
+  padding-left: 280px;
+}
+
+.stagemanager-sidebar {
+  left: 20px;
+}
+
+.stage-window.window-staged {
+  transform: scale(0.25) translateX(-840px) translateZ(0);
+}
+
+.stage-window.window-staged:nth-child(1) { transform: scale(0.22) translate(-900px, -40px) translateZ(0); }
+.stage-window.window-staged:nth-child(2) { transform: scale(0.22) translate(-900px, 140px) translateZ(0); }
+.stage-window.window-staged:nth-child(3) { transform: scale(0.22) translate(-900px, 320px) translateZ(0); }

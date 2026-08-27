@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="macos">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenSpace - macOS Desktop New Tab</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon48.png" />
+</head>
+<body>
+  <!-- Ambient background and wallpaper render layers -->
+  <div class="wallpaper-layer" id="wallpaperLayer"></div>
+  <div class="wallpaper-dimmer" id="wallpaperDimmer"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-noise"></div>
+
+  <!-- macOS Top Menu Bar (Global Header) -->
+  <nav class="macos-menubar" id="macosMenubar">
+    <!-- Left Menu Items -->
+    <div class="menubar-left">
+      <div class="menubar-item" id="menuItemApple" tabindex="0">
+        <span class="menubar-apple-logo"></span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuAbout">About ZenSpace Desktop</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuPreferences">System Preferences & Appearance... <span class="shortcut">⌘,</span></div>
+          <div class="dropdown-item" id="menuTheme">Wallpapers & Appearance...</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuReload">Reload Workspace <span class="shortcut">⌘R</span></div>
+        </div>
+      </div>
+
+      <div class="menubar-item active-app" id="menuItemApp" tabindex="0">
+        <span class="menubar-app-title">ZenSpace</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuHide">Hide ZenSpace <span class="shortcut">⌘H</span></div>
+          <div class="dropdown-item" id="menuInstallExt">Install as Extension...</div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemFile" tabindex="0">
+        <span>File</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuQuickStash">Quick Stash Workspace <span class="shortcut">⇧⌘S</span></div>
+          <div class="dropdown-item" id="menuBatchSaveToFolder">Save Selected Tabs to Desktop Folder... <span class="shortcut">⇧⌘F</span></div>
+          <div class="dropdown-item" id="menuNewBookmark">New Bookmark... <span class="shortcut">⌘N</span></div>
+          <div class="dropdown-item" id="menuNewDesktopShortcut">New Desktop Shortcut... <span class="shortcut">⇧⌘N</span></div>
+          <div class="dropdown-item" id="menuNewSession">Save Custom Session... <span class="shortcut">⌘S</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuImport">Import Bookmarks... <span class="shortcut">⌘I</span></div>
+          <div class="dropdown-item" id="menuExport">Export Workspace Data</div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemEdit" tabindex="0">
+        <span>Edit</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuSpotlightEdit">Spotlight Command Palette <span class="shortcut">⌘K</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuSelectAllTabs">Select All Open Tabs <span class="shortcut">⌘A</span></div>
+          <div class="dropdown-item" id="menuClearSelection">Deselect Tabs</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuClearSearch">Clear Search Filter <span class="shortcut">Esc</span></div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemView" tabindex="0">
+        <span>View</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuViewGrid">Grid Cards View <span class="shortcut">⌘1</span></div>
+          <div class="dropdown-item" id="menuViewSquare">Square App Icons <span class="shortcut">⌘2</span></div>
+          <div class="dropdown-item" id="menuViewList">List View <span class="shortcut">⌘3</span></div>
+          <div class="dropdown-item" id="menuViewSimple">Simple Icons <span class="shortcut">⌘4</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuCleanUpDesktop">Clean Up Desktop (Auto Arrange)</div>
+          <div class="dropdown-item" id="menuNextWallpaper">Next Wallpaper <span class="shortcut">⌥⌘W</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuToggleSidebar">Toggle Tabs Sidebar <span class="shortcut">⌘B</span></div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemBookmarks" tabindex="0">
+        <span>Bookmarks</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuAIOrganize">✨ AI Smart Organize...</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuCatAll">All Bookmarks</div>
+          <div class="dropdown-item" id="menuCatWork">Work</div>
+          <div class="dropdown-item" id="menuCatDocs">Docs & Learning</div>
+          <div class="dropdown-item" id="menuCatTools">Tools</div>
+          <div class="dropdown-item" id="menuCatDev">Dev & Code</div>
+          <div class="dropdown-item" id="menuCatPersonal">Personal</div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemWindow" tabindex="0">
+        <span>Window</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuMinimize">Minimize Window <span class="shortcut">⌘M</span></div>
+          <div class="dropdown-item" id="menuZoom">Zoom / Fullscreen</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuOpenTabsView">Show Open Windows & Tabs</div>
+          <div class="dropdown-item" id="menuSessionsView">Show Saved Sessions</div>
+        </div>
+      </div>
+
+      <div class="menubar-item" id="menuItemHelp" tabindex="0">
+        <span>Help</span>
+        <div class="menubar-dropdown">
+          <div class="dropdown-item" id="menuSpotlightHelp">Spotlight Search & Commands <span class="shortcut">⌘K</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="menuShortcuts">Keyboard Shortcuts</div>
+          <div class="dropdown-item" id="menuGuide">Chrome Extension Guide</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Status Tray -->
+    <div class="menubar-right">
+      <button class="menubar-quick-stash-btn" id="btnMenubarQuickStash" title="Quick Stash Current Window (⇧⌘S)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><polyline points="12 11 12 17 9 14 12 17 15 14"></polyline></svg>
+        <span>Stash Window</span>
+      </button>
+
+      <div class="menubar-status-item" id="statusSyncPill" title="Local & Chrome Cloud Storage Synced">
+        <span class="pulse-dot"></span>
+        <span>Synced</span>
+      </div>
+
+      <div class="menubar-status-item" id="statusWallpaperCycle" title="Cycle Next Dynamic Wallpaper (⌥⌘W)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+      </div>
+
+      <div class="menubar-status-item" id="statusSearchTrigger" title="Spotlight Search (⌘K / Ctrl+K)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+
+      <div class="menubar-status-item" id="statusThemeTrigger" title="Wallpapers & System Appearance">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+      </div>
+
+      <div class="menubar-status-item" id="statusSidebarTrigger" title="Toggle Tabs Inspector">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+      </div>
+
+      <div class="menubar-status-item menubar-clock" id="macosClockText">
+        Fri Aug 21 3:51 PM
+      </div>
+    </div>
+  </nav>
+
+  <!-- Extension Mode Notification Banner (Subtle) -->
+  <div id="modeIndicatorBar" class="mode-indicator-bar">
+    <div class="mode-badge">
+      <span class="mode-dot" id="modeDot"></span>
+      <span id="modeText">Chrome Extension Sandbox</span>
+    </div>
+    <div class="mode-actions">
+      <button id="btnInstallGuide" class="mode-btn">How to Install as Unpacked Extension</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="dash-app">
+    <!-- Top Spatial Quick App Launcher Strip (Centered) -->
+    
+
+    <!-- Dual-Window Desktop Workspace (Side-by-Side Windows) -->
+    <div class="desktop-layout" id="macosDockLayout">
+      <!-- Stage Manager Left Sidebar -->
+      
+
+      <div class="macos-desktop-workspace stage-managed" id="macosDesktopWorkspace">
+        <!-- Desktop Icons Area -->
+        <div class="desktop-icon-grid" id="desktopIconGrid"></div>
+        <div class="snap-zone snap-zone-left" id="snapZoneLeft"></div>
+        <div class="snap-zone snap-zone-right" id="snapZoneRight"></div>
+        <!-- macOS Finder Window (Main Bookmarks Shell - Left Window) -->
+        <main class="macos-finder-window stage-window window-active" id="macosFinderWindow" data-stage="bookmarks">
+        <!-- Window Titlebar -->
+        <div class="macos-titlebar">
+          <!-- Traffic Light Buttons -->
+          <div class="macos-traffic-lights" title="Window Controls">
+            <button class="traffic-light-btn traffic-close" id="btnTrafficClose" title="Reset View & Search"></button>
+            <button class="traffic-light-btn traffic-minimize" id="btnTrafficMinimize" title="Toggle Sidebar"></button>
+            <button class="traffic-light-btn traffic-zoom" id="btnTrafficZoom" title="Toggle Full Width / Maximize"></button>
+          </div>
+
+          <!-- Navigation buttons & Window Title -->
+          <div class="titlebar-nav-group">
+            <button class="titlebar-nav-btn" id="btnNavBack" title="Back">⟨</button>
+            <button class="titlebar-nav-btn" id="btnNavForward" title="Forward">⟩</button>
+            <div class="titlebar-window-title" id="titlebarWindowTitle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              <span id="windowTitleText">All Bookmarks</span>
+            </div>
+          </div>
+
+          <!-- Center Search Bar & View Segmented Switcher -->
+          <div class="titlebar-center-tools">
+            <!-- macOS Pill Search Bar -->
+            <div class="macos-search-box">
+              <span class="macos-search-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input 
+                type="text" 
+                id="searchInput" 
+                class="macos-search-input" 
+                placeholder="Search bookmarks, open tabs or type query..." 
+                autocomplete="off"
+              />
+              <select id="searchEngineSelect" class="search-engine-select" title="Search Engine">
+                <option value="google">Google</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="bing">Bing</option>
+                <option value="youtube">YouTube</option>
+                <option value="github">GitHub</option>
+              </select>
+              <span class="search-shortcut-hint">⌘K</span>
+            </div>
+
+            <!-- View Segmented Controls (Icon-only, compact, clean with tooltips) -->
+            <div class="macos-segmented-view" id="layoutViewBar">
+              <button type="button" class="segmented-btn active" id="btnViewRectangle" data-view="rectangle" title="Grid Cards View (Rich Cards)" aria-label="Grid Cards View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </button>
+              <button type="button" class="segmented-btn" id="btnViewSquare" data-view="square" title="Square Icons View (macOS Launchpad)" aria-label="Square Icons View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </button>
+              <button type="button" class="segmented-btn" id="btnViewList" data-view="list" title="Detailed Finder List View" aria-label="List View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              </button>
+              <button type="button" class="segmented-btn" id="btnViewSimple" data-view="simple" title="Micro Compact View" aria-label="Micro Compact View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle></svg>
+              </button>
+            </div>
+
+            <!-- Continuous Bookmark Sizing Slider Controls -->
+            <div class="icon-size-selector-wrap" title="Continuous Bookmark & Icon Scale">
+              <svg class="size-icon-min" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+              <input type="range" id="bookmarkSizeSlider" class="macos-size-slider" min="65" max="145" value="100" step="1" title="Adjust bookmark size scale" aria-label="Bookmark Size Scale Slider" />
+              <svg class="size-icon-max" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="3"></rect></svg>
+            </div>
+          </div>
+          <!-- Right Action Buttons -->
+          <div class="titlebar-right-actions">
+            <button id="btnImportBookmarks" class="macos-btn-action secondary" title="Import HTML, CSV, or URLs">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>Import</span>
+            </button>
+            <button id="btnAddBookmark" class="macos-btn-action primary" title="Add Bookmark">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Window Body: Finder Sidebar + Main Viewport -->
+        <div class="macos-window-body" id="macosWindowBody">
+          <!-- Left macOS Finder Sidebar -->
+          <aside class="macos-finder-sidebar" id="finderSidebar">
+            <!-- Section 1: Favorites -->
+            <div>
+              <div class="sidebar-section-title">Favorites</div>
+              <ul class="sidebar-nav-list" id="sidebarFavoritesList">
+                <li class="sidebar-nav-item active" data-category="all">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>All Bookmarks</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountAll">0</span>
+                </li>
+
+                <li class="sidebar-nav-item" data-category="desktop">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    <span>Desktop</span>
+                  </div>
+                  <span class="sidebar-nav-count" id="countCatDesktop">0</span>
+                </li>
+
+                <li class="sidebar-nav-item" data-category="work">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    <span>Work</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountWork">0</span>
+                </li>
+                <li class="sidebar-nav-item" data-category="docs">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Docs & Learning</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountDocs">0</span>
+                </li>
+                <li class="sidebar-nav-item" data-category="tools">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    <span>Tools</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountTools">0</span>
+                </li>
+                <li class="sidebar-nav-item" data-category="dev">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>Dev & Code</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountDev">0</span>
+                </li>
+                <li class="sidebar-nav-item" data-category="personal">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span>Personal</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="catCountPersonal">0</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Section 2: Workspaces & Snapshots -->
+            <div>
+              <div class="sidebar-section-title">Workspaces</div>
+              <ul class="sidebar-nav-list">
+                <li class="sidebar-nav-item" id="sidebarNavSessions">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>Saved Sessions</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="dashSessCount">0</span>
+                </li>
+                <li class="sidebar-nav-item" id="sidebarNavOpenTabs">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    <span>Open Windows</span>
+                  </div>
+                  <span class="sidebar-nav-badge" id="dashOpenTabsCount">0</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Section 3: Browser Tools -->
+            <div>
+              <div class="sidebar-section-title">Tools</div>
+              <ul class="sidebar-nav-list">
+                <li class="sidebar-nav-item" id="sidebarToolHistory">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>History</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item" id="sidebarToolBookmarks">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Bookmark Mgr</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item" id="sidebarToolExtensions">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    <span>Extensions</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item" id="sidebarToolDownloads">
+                  <div class="sidebar-nav-item-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Downloads</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Section 4: Color Tags -->
+            <div>
+              <div class="sidebar-section-title">Tags</div>
+              <ul class="sidebar-nav-list">
+                <li class="sidebar-nav-item tag-filter-item" data-tag="red">
+                  <div class="sidebar-nav-item-left">
+                    <span class="tag-dot red"></span>
+                    <span>Urgent / Personal</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item tag-filter-item" data-tag="orange">
+                  <div class="sidebar-nav-item-left">
+                    <span class="tag-dot orange"></span>
+                    <span>Dev & APIs</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item tag-filter-item" data-tag="green">
+                  <div class="sidebar-nav-item-left">
+                    <span class="tag-dot green"></span>
+                    <span>Docs & Learning</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item tag-filter-item" data-tag="purple">
+                  <div class="sidebar-nav-item-left">
+                    <span class="tag-dot purple"></span>
+                    <span>Tools & Design</span>
+                  </div>
+                </li>
+                <li class="sidebar-nav-item tag-filter-item" data-tag="blue">
+                  <div class="sidebar-nav-item-left">
+                    <span class="tag-dot blue"></span>
+                    <span>Work & Business</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Center Viewport (Main Content) -->
+          <section class="macos-main-viewport" id="macosMainViewport">
+            <!-- 1. BOOKMARKS VIEW -->
+            <div class="bookmarks-section" id="bookmarksDashboardSection">
+              <!-- Main Bookmarks Grid (Dynamically auto-scaled) -->
+              <div class="bookmarks-grid view-rectangle size-medium" id="bookmarksGrid">
+                <!-- Rendered dynamically by newtab.js -->
+              </div>
+
+              <!-- Empty State for Bookmarks -->
+              <div class="empty-state hidden" id="bookmarksEmptyState">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <h3>No bookmarks found</h3>
+                <p>Try searching with another keyword or click + Add Bookmark to get started.</p>
+              </div>
+            </div>
+
+            <!-- 2. SAVED SESSIONS VIEW -->
+            <div class="sessions-dashboard-section hidden" id="sessionsDashboardSection">
+              <!-- Top Workspace Summary & Actions Toolbar for Saved Sessions -->
+              <div class="sessions-top-summary">
+                <div class="sessions-summary-left">
+                  <div class="sessions-stat-badge">
+                    <div class="stat-pill-icon">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <div class="stat-pill-info">
+                      <span class="stat-pill-title" id="sessionsCountSummary">0 Saved Sessions</span>
+                      <span class="stat-pill-sub" id="sessionsTabsSummary">0 Total Archived Tabs</span>
+                    </div>
+                  </div>
+                  <!-- Fast Filter for Sessions -->
+                  <div class="sessions-search-box">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="sessionsFilterInput" class="sessions-filter-input" placeholder="Filter sessions..." />
+                  </div>
+                </div>
+
+                <div class="sessions-summary-right">
+                  <!-- Sessions View Switcher (Cards vs Compact) -->
+                  <div class="macos-segmented-view" id="sessionsViewSwitcher">
+                    <button type="button" class="segmented-btn active" data-session-view="cards" title="Rich Visual Cards">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                      <span>Cards</span>
+                    </button>
+                    <button type="button" class="segmented-btn" data-session-view="compact" title="Compact Streamlined List">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                      <span>Compact</span>
+                    </button>
+                  </div>
+
+                  <button class="macos-btn-action primary" id="btnHeaderSaveSession" title="Save all currently open tabs into a new session">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Save Current Open Tabs</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sessions Content Grid -->
+              <div class="sessions-dashboard-grid view-cards" id="sessionsDashboardGrid">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Empty State for Sessions -->
+              <div class="empty-state hidden" id="sessionsEmptyState" style="padding: 48px 16px;">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <h3>No Saved Sessions Found</h3>
+                <p>Snapshot your open tabs into reusable sessions to restore entire workflows anytime.</p>
+                <button class="macos-btn-action primary" id="btnEmptySaveSession" style="margin-top: 14px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path></svg>
+                  <span>Save Open Tabs as First Session</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. OPEN TABS & WINDOWS VIEW -->
+            <div id="openTabsWindowBody" class="macos-opentabs-body hidden">
+              <!-- Top Workspace Summary & Controls Toolbar -->
+              <div class="opentabs-top-summary" id="openTabsTopSummary">
+                <div class="opentabs-summary-left">
+                  <!-- Active Tabs Stats Badge -->
+                  <div class="opentabs-stat-pill">
+                    <span class="opentabs-stat-indicator"></span>
+                    <div class="opentabs-stat-text">
+                      <span class="opentabs-stat-main"><strong id="openTabsStatTotal">0</strong> Active Tabs</span>
+                      <span class="opentabs-stat-sub" id="openTabsWindowsCount">across 0 Windows</span>
+                    </div>
+                  </div>
+
+                  <!-- Quick Window Selector Chips -->
+                  <div class="opentabs-window-filter-bar" id="openTabsWindowFilterBar" title="Filter to a specific window or view all">
+                    <!-- Dynamic window chips like: All Windows, Window 1, Window 2 -->
+                  </div>
+                </div>
+
+                <div class="opentabs-summary-right">
+                  <!-- Smart Tabs Tools -->
+                  <div class="opentabs-tools-group">
+                    <button type="button" class="macos-btn-action primary btn-stash-window-pill" id="btnOpenTabsQuickStash" title="Instantly stash this window into a timestamped session snapshot (⇧⌘S)">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><polyline points="12 11 12 17 9 14 12 17 15 14"></polyline></svg>
+                      <span>Stash Window</span>
+                    </button>
+                    <button type="button" class="macos-btn-action btn-ai-sparkle" id="btnAiGroupTabs" title="Auto-categorize tabs with AI smart clustering (AI Organize Open Windows)">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      <span>✨ AI Organize</span>
+                    </button>
+                    <button type="button" class="macos-btn-action" id="btnCloseDuplicates" title="Find and close duplicate URL tabs">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff9f0a" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <span>Duplicates</span>
+                    </button>
+                    <button type="button" class="macos-btn-action" id="btnOpenTabsSaveSession" title="Snapshot all open tabs as a named session">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path></svg>
+                      <span>Save Session...</span>
+                    </button>
+                  </div>
+
+                  <!-- Tab View Mode Switcher: Visual, Standard, Compact -->
+                  <div class="macos-segmented-view" id="openTabsViewSwitcher" title="Change Tab List View Mode">
+                    <button type="button" class="segmented-btn" data-tab-view="visual" title="Visual Cards View with Large Previews">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                      <span>Visual</span>
+                    </button>
+                    <button type="button" class="segmented-btn active" data-tab-view="standard" title="Standard macOS Window & Tab List">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                      <span>Standard</span>
+                    </button>
+                    <button type="button" class="segmented-btn" data-tab-view="compact" title="Compact High-Density Rows (Best for 50+ Tabs)">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                      <span>Compact</span>
+                    </button>
+                  </div>
+
+                  <!-- Sorting Selector -->
+                  <div class="tabs-sort-selector-wrap" title="Sort Tabs">
+                    <select id="mainOpenTabsSortSelect" class="search-engine-select" title="Sort Tabs">
+                      <option value="window">Group by Window</option>
+                      <option value="website">Group by Domain</option>
+                      <option value="name">Title (A-Z)</option>
+                      <option value="lastUsed">Recently Active</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Open Tabs Workspace -->
+              <main class="opentabs-main-content">
+                <!-- Floating Multi-Tab Batch Action Bar -->
+                <div class="batch-actions-bar hidden" id="batchActionBar">
+                  <div class="batch-bar-left">
+                    <div class="batch-selection-pill">
+                      <span class="batch-pulse-dot"></span>
+                      <span class="batch-count-label"><strong id="selectedTabsCount">0</strong> Selected</span>
+                    </div>
+                    <button type="button" class="batch-pill-btn" id="btnToggleSelectAllGlobal">Select All</button>
+                    <button type="button" class="batch-pill-btn subtle" id="btnBatchDeselect">Clear</button>
+                  </div>
+                  <div class="batch-bar-actions">
+                    <button type="button" class="batch-action-btn" id="btnBatchSaveToFolder" title="Group selected tabs into a named Desktop Folder in 1 step">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+                      <span>To Desktop Folder</span>
+                    </button>
+                    <button type="button" class="batch-action-btn" id="btnBatchBookmark" title="Save selected tabs to Bookmarks">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                      <span>Bookmark</span>
+                    </button>
+                    <button type="button" class="batch-action-btn" id="btnBatchSession" title="Save selected tabs as a new Session snapshot">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                      <span>Save Session</span>
+                    </button>
+                    <button type="button" class="batch-action-btn" id="btnBatchGroup" title="Group selected tabs into a new Window">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                      <span>Group Window</span>
+                    </button>
+                    <button type="button" class="batch-action-btn danger" id="btnBatchClose" title="Close all selected tabs">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <span>Close</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Open Tabs Multi-Window Dynamic Grid -->
+                <div class="open-tabs-windows-grid view-standard" id="openTabsWindowsGrid">
+                  <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Empty State for Open Tabs -->
+                <div class="empty-state hidden" id="openTabsEmptyState" style="padding: 48px 16px;">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <h3>No Open Tabs Found</h3>
+                  <p>All matching tabs have been closed or filtered out.</p>
+                </div>
+              </main>
+            </div>
+          </section>
+        </div>
+        <!-- Window Resize Corner Handle -->
+        <div class="window-resize-handle" id="resizeHandleFinder" title="Drag to Resize Window"></div>
+      </main>
+
+      <!-- SEPARATE MACOS FINDER WINDOW FOR SAVED SESSIONS -->
+      
+
+      <!-- SEPARATE MACOS FINDER WINDOW FOR OPEN TABS & WINDOWS (Default Right Window) -->
+      
+    </div>
+  </div>
+
+  <!-- Floating Bottom macOS Dock with Responsive Overflow & Edge Fade Masks -->
+  <div class="macos-dock-container" id="macosDockContainer">
+    <!-- Dock Quick Collapse / Expand Handle for Small Screens -->
+    <button type="button" class="dock-collapse-handle" id="btnDockCollapseHandle" title="Toggle Dock Visibility (Auto-Collapse on Small Screens)">
+      <span class="dock-collapse-pill"></span>
+    </button>
+
+    <!-- Scroll Chevrons for Overflow Navigation -->
+    <button type="button" class="dock-scroll-btn dock-scroll-left" id="btnDockScrollLeft" title="Scroll Dock Left" aria-label="Scroll Dock Left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button type="button" class="dock-scroll-btn dock-scroll-right" id="btnDockScrollRight" title="Scroll Dock Right" aria-label="Scroll Dock Right">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <!-- Edge Fade Masks (Dynamic opacity based on scroll position) -->
+    <div class="dock-edge-fade dock-fade-left" id="dockFadeLeft"></div>
+    <div class="dock-edge-fade dock-fade-right" id="dockFadeRight"></div>
+
+    <!-- Scrollable Viewport Wrapper -->
+    <div class="macos-dock-viewport" id="macosDockViewport">
+      <div class="macos-dock" id="macosDock">
+        <!-- Core Workspace Apps -->
+        <div class="dock-item stage-item active" id="dockItemBookmarks" data-view="bookmarks" title="Bookmarks Manager">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradBookmarks" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+              </linearGradient>
+              <linearGradient id="dockShineBookmarks" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradBookmarks)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockShineBookmarks)" stroke-width="1.5"/>
+            <!-- Dimensional Book & Bookmark -->
+            <path d="M16 12C16 10.8954 16.8954 10 18 10H34C35.1046 10 36 10.8954 36 12V40L26 34L16 40V12Z" fill="#ffffff" style="filter: drop-shadow(0 3px 6px rgba(0,25,60,0.35));"/>
+            <path d="M21 17H31M21 22H31M21 27H27" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="dock-tooltip">Bookmarks Manager</div>
+        </div>
+
+        <div class="dock-item stage-item" id="dockItemBrowser" data-view="opentabs" title="Open Windows & Tabs">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradSafari" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <linearGradient id="dockSafariShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradSafari)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockSafariShine)" stroke-width="1.5"/>
+            <!-- Safari Compass Dial -->
+            <circle cx="26" cy="26" r="14.5" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="1.6"/>
+            <circle cx="26" cy="26" r="2.4" fill="#ffffff"/>
+            <polygon points="26,14 29.5,26 26,24 22.5,26" fill="#ff453a" style="filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));"/>
+            <polygon points="26,38 29.5,26 26,28 22.5,26" fill="#ffffff" style="filter: drop-shadow(0 1px 3px rgba(0,0,0,0.2));"/>
+          </svg>
+          <span class="dock-item-badge" id="dockOpenTabsBadge">0</span>
+          <div class="dock-tooltip">Open Tabs Browser</div>
+        </div>
+
+        <div class="dock-item stage-item" id="dockItemSessions" data-view="sessions" title="Saved Tab Sessions">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradSessions" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="50%" stop-color="#9333ea"/>
+                <stop offset="100%" stop-color="#6b21a8"/>
+              </linearGradient>
+              <linearGradient id="dockSessionsShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradSessions)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockSessionsShine)" stroke-width="1.5"/>
+            <!-- Layered Workspace Cards -->
+            <rect x="15" y="12" width="22" height="15" rx="3.5" fill="rgba(255,255,255,0.4)" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));"/>
+            <rect x="13" y="18" width="26" height="17" rx="4" fill="#ffffff" style="filter: drop-shadow(0 4px 8px rgba(50,0,80,0.3));"/>
+            <path d="M17 24H26M17 29H31" stroke="#9333ea" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="33" cy="24" r="1.8" fill="#a855f7"/>
+          </svg>
+          <div class="dock-tooltip">Saved Tab Sessions</div>
+        </div>
+
+        <!-- Secondary System Tools (Unified macOS styling) -->
+        <div class="dock-item dock-collapsible-item" id="btnDockHistory" title="History">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradHistory" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="50%" stop-color="#059669"/>
+                <stop offset="100%" stop-color="#064e3b"/>
+              </linearGradient>
+              <linearGradient id="dockHistoryShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradHistory)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockHistoryShine)" stroke-width="1.5"/>
+            <!-- Clock & History Orbit -->
+            <circle cx="26" cy="26" r="14" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="78 12" style="filter: drop-shadow(0 2px 4px rgba(0,40,20,0.3));"/>
+            <path d="M26 17V26L32 29" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="26" r="2.4" fill="#ffffff"/>
+          </svg>
+          <div class="dock-tooltip">History</div>
+        </div>
+
+        <div class="dock-item dock-collapsible-item" id="btnDockExtensions" title="Extensions">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradExtensions" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="50%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#78350f"/>
+              </linearGradient>
+              <linearGradient id="dockExtensionsShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradExtensions)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockExtensionsShine)" stroke-width="1.5"/>
+            <!-- Puzzle Piece Glyph -->
+            <path d="M30 14C30 12.3431 28.6569 11 27 11C25.3431 11 24 12.3431 24 14H17C15.8954 14 15 14.8954 15 16V23C16.6569 23 18 24.3431 18 26C18 27.6569 16.6569 29 15 29V36C15 37.1046 15.8954 38 17 38H24C24 36.3431 25.3431 35 27 35C28.6569 35 30 36.3431 30 38H35C36.1046 38 37 37.1046 37 36V29C35.3431 29 34 27.6569 34 26C34 24.3431 35.3431 23 37 23V16C37 14.8954 36.1046 14 35 14H30Z" fill="#ffffff" style="filter: drop-shadow(0 2px 5px rgba(50,20,0,0.35));"/>
+          </svg>
+          <div class="dock-tooltip">Extensions</div>
+        </div>
+
+        <div class="dock-item dock-collapsible-item" id="btnDockDownloads" title="Downloads">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradDownloads" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#075985"/>
+              </linearGradient>
+              <linearGradient id="dockDownloadsShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradDownloads)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockDownloadsShine)" stroke-width="1.5"/>
+            <!-- Download Arrow & Tray -->
+            <path d="M14 35V37C14 38.1046 14.8954 39 16 39H36C37.1046 39 38 38.1046 38 37V35" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" style="filter: drop-shadow(0 2px 4px rgba(0,30,60,0.3));"/>
+            <path d="M26 13V31M26 31L19 24M26 31L33 24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,30,60,0.3));"/>
+          </svg>
+          <div class="dock-tooltip">Downloads</div>
+        </div>
+
+        <div class="dock-item dock-collapsible-item" id="btnOpenThemeModal" title="Settings & Appearance">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradSettings" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#64748b"/>
+                <stop offset="35%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="dockSettingsShine" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="dockGearGrad" x1="0" y1="0" x2="0" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradSettings)"/>
+            <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="12.25" stroke="url(#dockSettingsShine)" stroke-width="1.5"/>
+            <!-- Precision Machined macOS System Settings Gear -->
+            <g transform="translate(26,26)" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));">
+              <path d="M-3.5 -14.5 L3.5 -14.5 L4.8 -10.2 C6 -9.7 7.2 -9 8.2 -8.1 L12.2 -9.5 L17.2 -4.5 L15.8 -0.5 C16.2 0.8 16.5 2.1 16.5 3.5 C16.5 4.9 16.2 6.2 15.8 7.5 L17.2 11.5 L12.2 16.5 L8.2 15.1 C7.2 16 6 16.7 4.8 17.2 L3.5 21.5 L-3.5 21.5 L-4.8 17.2 C-6 16.7 -7.2 16 -8.2 15.1 L-12.2 16.5 L-17.2 11.5 L-15.8 7.5 C-16.2 6.2 -16.5 4.9 -16.5 3.5 C-16.5 2.1 -16.2 0.8 -15.8 -0.5 L-17.2 -4.5 L-12.2 -9.5 L-8.2 -8.1 C-7.2 -9 -6 -9.7 -4.8 -10.2 Z" transform="translate(0, -3.5)" fill="url(#dockGearGrad)"/>
+              <circle cx="0" cy="0" r="5.5" fill="#1e293b" stroke="url(#dockSettingsShine)" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="2.5" fill="#ffffff" fill-opacity="0.9"/>
+            </g>
+          </svg>
+          <div class="dock-tooltip">Settings & Appearance</div>
+        </div>
+
+        <!-- Dynamic "+N More" Stack Icon (Automatically displayed when dock is in compact stack mode on narrow screens) -->
+        <div class="dock-item dock-item-more hidden" id="dockItemMoreStack" title="More Apps & Utilities">
+          <svg class="dock-app-icon-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <defs>
+              <linearGradient id="dockGradMore" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="50%" stop-color="#64748b"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+            </defs>
+            <rect width="52" height="52" rx="13" fill="url(#dockGradMore)"/>
+            <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <!-- 2x2 Launchpad Grid -->
+            <rect x="14" y="14" width="8" height="8" rx="2.5" fill="#ffffff" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));"/>
+            <rect x="26" y="14" width="8" height="8" rx="2.5" fill="#ffffff" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));"/>
+            <rect x="14" y="26" width="8" height="8" rx="2.5" fill="#ffffff" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));"/>
+            <rect x="26" y="26" width="8" height="8" rx="2.5" fill="#ffffff" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));"/>
+          </svg>
+          <span class="dock-item-badge dock-more-badge" id="dockMoreCountBadge">+4</span>
+          <div class="dock-tooltip">More Apps Stack</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- macOS Stack Popover Menu (Appears above the "+N More" icon) -->
+    <div class="dock-more-popover hidden" id="dockMorePopover">
+      <div class="dock-popover-header">
+        <span>Utilities & Tools</span>
+        <button type="button" class="dock-popover-close" id="btnDockPopoverClose">&times;</button>
+      </div>
+      <div class="dock-popover-grid">
+        <button type="button" class="dock-popover-item" id="popoverBtnHistory">
+          <div class="popover-icon-box" style="background: rgba(48, 209, 88, 0.15); color: #30d158;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="popover-item-text">
+            <span class="popover-item-title">History</span>
+            <span class="popover-item-sub">Browsing history</span>
+          </div>
+        </button>
+        <button type="button" class="dock-popover-item" id="popoverBtnExtensions">
+          <div class="popover-icon-box" style="background: rgba(255, 159, 10, 0.15); color: #ff9f0a;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          </div>
+          <div class="popover-item-text">
+            <span class="popover-item-title">Extensions</span>
+            <span class="popover-item-sub">Add-ons manager</span>
+          </div>
+        </button>
+        <button type="button" class="dock-popover-item" id="popoverBtnDownloads">
+          <div class="popover-icon-box" style="background: rgba(100, 210, 255, 0.15); color: #64d2ff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </div>
+          <div class="popover-item-text">
+            <span class="popover-item-title">Downloads</span>
+            <span class="popover-item-sub">Saved files</span>
+          </div>
+        </button>
+        <button type="button" class="dock-popover-item" id="popoverBtnTheme">
+          <div class="popover-icon-box" style="background: rgba(255, 55, 95, 0.15); color: #ff375f;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          </div>
+          <div class="popover-item-text">
+            <span class="popover-item-title">Theme Settings</span>
+            <span class="popover-item-sub">Appearance & styles</span>
+          </div>
+        </button>
+      </div>
+      <div class="dock-popover-footer">
+        <button type="button" class="dock-layout-mode-btn" id="btnToggleDockMode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span id="textToggleDockMode">Switch to Scrollable Dock</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock Collapsed Minibar Trigger (When user minimizes the dock on compact screens) -->
+  <div class="dock-minibar-trigger hidden" id="dockMinibarTrigger" title="Click or Hover to Show Dock">
+    <div class="dock-minibar-glow"></div>
+  </div>
+
+  <!-- ==========================================================================
+       MODALS & DIALOGS
+       ========================================================================== -->
+
+  <!-- MODAL: View Bookmark Folder Content -->
+  <div class="modal-overlay" id="modalFolderViewer">
+    <div class="modal-container" style="max-width: 580px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <h3 class="modal-title" id="modalFolderViewerTitle">Folder Contents</h3>
+        </div>
+        <button class="icon-btn modal-close" data-modal="modalFolderViewer">&times;</button>
+      </div>
+      <div class="folder-window-grid" id="folderViewerGrid">
+        <!-- Dynamic folder items render here -->
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border-subtle); background: rgba(0,0,0,0.1);">
+        <span style="font-size: 12px; color: var(--text-muted);" id="folderViewerCount">0 items</span>
+        <button type="button" class="btn-primary modal-close" data-modal="modalFolderViewer">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: New Folder -->
+  <div class="modal-overlay" id="modalNewFolder">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+          <h3 class="modal-title">New Bookmark Folder</h3>
+        </div>
+        <button class="icon-btn modal-close" data-modal="modalNewFolder">&times;</button>
+      </div>
+      <form id="formNewFolder">
+        <div class="form-group">
+          <label class="form-label" for="newFolderName">Folder Name *</label>
+          <input type="text" id="newFolderName" class="form-input" placeholder="e.g., Design Tools, Work Links" required autofocus />
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label class="form-label">Folder Color</label>
+          <div class="folder-color-picker" id="newFolderColorPicker">
+            <button type="button" class="folder-color-swatch active" data-color="blue" style="background: linear-gradient(135deg, #38bdf8, #0284c7);" title="macOS Blue"></button>
+            <button type="button" class="folder-color-swatch" data-color="purple" style="background: linear-gradient(135deg, #c084fc, #9333ea);" title="Tahoe Purple"></button>
+            <button type="button" class="folder-color-swatch" data-color="green" style="background: linear-gradient(135deg, #34d399, #059669);" title="Emerald Green"></button>
+            <button type="button" class="folder-color-swatch" data-color="orange" style="background: linear-gradient(135deg, #fb923c, #ea580c);" title="Sunset Orange"></button>
+            <button type="button" class="folder-color-swatch" data-color="red" style="background: linear-gradient(135deg, #fb7185, #e11d48);" title="Ruby Rose"></button>
+            <button type="button" class="folder-color-swatch" data-color="graphite" style="background: linear-gradient(135deg, #94a3b8, #475569);" title="Graphite Slate"></button>
+            <button type="button" class="folder-color-swatch" data-color="gold" style="background: linear-gradient(135deg, #fbbf24, #d97706);" title="Amber Gold"></button>
+            <button type="button" class="folder-color-swatch" data-color="cyan" style="background: linear-gradient(135deg, #2dd4bf, #0d9488);" title="Aqua Cyan"></button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalNewFolder">Cancel</button>
+          <button type="submit" class="btn-primary">Create Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Add Bookmark -->
+  <div class="modal-overlay" id="modalAddBookmark">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Bookmark</h3>
+        <button class="icon-btn modal-close" data-modal="modalAddBookmark">&times;</button>
+      </div>
+      <form id="formAddBookmark">
+        <div class="form-group">
+          <label class="form-label" for="addBookmarkTitle">Title *</label>
+          <input type="text" id="addBookmarkTitle" class="form-input" placeholder="e.g., GitHub Repositories" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addBookmarkUrl">URL *</label>
+          <input type="url" id="addBookmarkUrl" class="form-input" placeholder="https://example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addBookmarkCategory">Category</label>
+          <select id="addBookmarkCategory" class="form-select">
+            <option value="desktop">Desktop</option>
+            <option value="work">Work</option>
+            <option value="docs">Docs & Learning</option>
+            <option value="tools">Tools</option>
+            <option value="dev">Dev & Code</option>
+            <option value="personal">Personal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addBookmarkNotes">Notes (Optional)</label>
+          <textarea id="addBookmarkNotes" class="form-input" rows="2" placeholder="Quick description or memo..."></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalAddBookmark">Cancel</button>
+          <button type="submit" class="btn-primary">Save Bookmark</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Edit Bookmark -->
+  <div class="modal-overlay" id="modalEditBookmark">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Bookmark</h3>
+        <button class="icon-btn modal-close" data-modal="modalEditBookmark">&times;</button>
+      </div>
+      <form id="formEditBookmark">
+        <input type="hidden" id="editBookmarkId" />
+        <div class="form-group">
+          <label class="form-label" for="editBookmarkTitle">Title *</label>
+          <input type="text" id="editBookmarkTitle" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editBookmarkUrl">URL *</label>
+          <input type="url" id="editBookmarkUrl" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editBookmarkCategory">Category</label>
+          <select id="editBookmarkCategory" class="form-select">
+            <option value="desktop">Desktop</option>
+            <option value="work">Work</option>
+            <option value="docs">Docs & Learning</option>
+            <option value="tools">Tools</option>
+            <option value="dev">Dev & Code</option>
+            <option value="personal">Personal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editBookmarkNotes">Notes</label>
+          <textarea id="editBookmarkNotes" class="form-input" rows="2"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalEditBookmark">Cancel</button>
+          <button type="submit" class="btn-primary">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Move Bookmark to Folder -->
+  <div class="modal-overlay" id="modalMoveBookmarkToFolder">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><polyline points="12 11 12 17 9 14 12 17 15 14"></polyline></svg>
+          <h3 class="modal-title" id="moveBookmarkModalTitle">Move to Folder</h3>
+        </div>
+        <button class="icon-btn modal-close" data-modal="modalMoveBookmarkToFolder">&times;</button>
+      </div>
+      <form id="formMoveBookmarkToFolder">
+        <input type="hidden" id="moveBookmarkTargetItemId" value="" />
+        
+        <div class="move-item-banner" id="moveItemBanner" style="display:flex; align-items:center; gap:11px; padding:10px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:14px;">
+          <div id="moveItemBannerIcon" style="width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.1); font-size:20px; overflow:hidden; flex-shrink:0;">🔖</div>
+          <div style="min-width:0; flex:1;">
+            <div id="moveItemBannerTitle" style="font-size:13px; font-weight:700; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bookmark Title</div>
+            <div id="moveItemBannerCurrentLocation" style="font-size:11px; color:var(--text-muted); margin-top:2px;">Currently in: Main Library</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" style="font-size:12px; margin-bottom:8px; font-weight:600; color:var(--text-secondary);">Select Destination Folder:</label>
+          <div class="move-folder-options-list" id="moveFolderOptionsList" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalMoveBookmarkToFolder">Cancel</button>
+          <button type="submit" class="btn-primary" id="btnConfirmMoveFolder">Move Bookmark</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Wallpaper & Appearance Center -->
+  <div class="modal-overlay" id="modalTheme">
+    <div class="modal-container wallpaper-modal-container">
+      <div class="wallpaper-modal-header">
+        <h3 class="modal-title">Wallpaper & Appearance</h3>
+        <button class="icon-btn modal-close" data-modal="modalTheme">&times;</button>
+      </div>
+
+      <div class="wallpaper-modal-body">
+        <!-- Live Miniature Desktop Preview -->
+        <div class="mini-desktop-preview" id="miniDesktopPreview" style="background-image: linear-gradient(135deg, #061811 0%, #0d281e 50%, #04120c 100%);">
+          <div class="mini-preview-menubar">
+            <span> ZenSpace</span>
+            <span id="miniPreviewTime">Fri 3:51 PM</span>
+          </div>
+          <div style="display: flex; gap: 8px; padding: 4px;">
+            <div style="width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 11px;">💾</div>
+            <div style="width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 11px;">✨</div>
+          </div>
+          <div class="mini-preview-dock">
+            <div class="mini-dock-app" style="background: #007aff;"></div>
+            <div class="mini-dock-app" style="background: #34c759;"></div>
+            <div class="mini-dock-app" style="background: #af52de;"></div>
+            <div class="mini-dock-app" style="background: #ff9500;"></div>
+            <div class="mini-dock-app" style="background: #ff2d55;"></div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="wallpaper-tabs-nav">
+          <button class="wallpaper-tab-btn active" data-tab="tabDynamicWallpapers">🌄 macOS Dynamic</button>
+          <button class="wallpaper-tab-btn" data-tab="tabSolidWallpapers">🎨 Clean Solid Tones</button>
+          <button class="wallpaper-tab-btn" data-tab="tabCustomWallpaper">📁 Custom & Upload</button>
+          <button class="wallpaper-tab-btn" data-tab="tabThemeAccents">🌓 System Themes</button>
+        </div>
+
+        <!-- TAB 1: macOS Dynamic Wallpapers -->
+        <div class="wallpaper-tab-pane" id="tabDynamicWallpapers">
+          <div class="wallpaper-gallery-grid">
+            <div class="wallpaper-card selected" data-wallpaper-val="sequoia-sunrise">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 75% 20%, #f59e0b 0%, transparent 60%), radial-gradient(circle at 25% 70%, #10b981 0%, transparent 60%), linear-gradient(135deg, #061811, #0d281e);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Sequoia Sunrise</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="sequoia-cosmic">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 80% 15%, #ec4899 0%, transparent 50%), radial-gradient(circle at 20% 85%, #6366f1 0%, transparent 60%), linear-gradient(135deg, #0e0517, #1c0b33);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Sequoia Cosmic</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="sonoma-horizon">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 15%, #38bdf8 0%, transparent 50%), radial-gradient(circle at 85% 85%, #eab308 0%, transparent 60%), linear-gradient(135deg, #061d21, #0b3438);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Sonoma Horizon</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="sonoma-twilight">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 20% 20%, #2dd4bf 0%, transparent 50%), radial-gradient(circle at 80% 80%, #a855f7 0%, transparent 60%), linear-gradient(135deg, #0a1426, #151e3b);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Sonoma Twilight</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="ventura-bloom">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 75% 20%, #fb923c 0%, transparent 50%), radial-gradient(circle at 25% 80%, #f43f5e 0%, transparent 60%), linear-gradient(135deg, #220c06, #3a1508);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Ventura Bloom</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="monterey-flow">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 85% 15%, #d946ef 0%, transparent 50%), radial-gradient(circle at 15% 85%, #3b82f6 0%, transparent 60%), linear-gradient(135deg, #0c0b20, #17143f);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Monterey Flow</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="bigsur-peak">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 20%, #f97316 0%, transparent 55%), radial-gradient(circle at 80% 90%, #8b5cf6 0%, transparent 60%), linear-gradient(135deg, #160b24, #28113e);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Big Sur Peak</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solar-mesh">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 15% 15%, #06b6d4 0%, transparent 45%), radial-gradient(circle at 85% 85%, #ec4899 0%, transparent 50%), linear-gradient(135deg, #090c17, #11182c);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Solar Chromatic</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Clean Neutral Solid Tones -->
+        <div class="wallpaper-tab-pane hidden" id="tabSolidWallpapers">
+          <div class="wallpaper-gallery-grid">
+            <div class="wallpaper-card" data-wallpaper-val="solid-spacegray">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #27272a, #18181b 70%, #0f0f11);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Space Gray</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-obsidian">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #18181b, #09090b 70%, #030304);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Pure Obsidian</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-graphite">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #272935, #1f2128 70%, #15161c);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Studio Graphite</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-birch">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #f4f4f5, #e4e4e7 70%, #d4d4d8); border: 1px solid rgba(0,0,0,0.1);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Silver Birch</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-midnight">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #17254a, #0b1329 70%, #050b18);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Midnight Navy</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-forest">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #162e24, #0d1a15 70%, #060e0a);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Forest Slate</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-terracotta">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #352520, #201915 70%, #120e0c);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Warm Sandstone</div>
+            </div>
+
+            <div class="wallpaper-card" data-wallpaper-val="solid-nordic">
+              <div class="wallpaper-thumb" style="background: radial-gradient(circle at 50% 35%, #24354a, #182230 70%, #0e151f);">
+                <div class="wallpaper-badge-selected">✓</div>
+              </div>
+              <div class="wallpaper-title">Nordic Frost</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Custom Upload & URL -->
+        <div class="wallpaper-tab-pane hidden" id="tabCustomWallpaper">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- File Upload Dropzone -->
+            <div class="wallpaper-dropzone" id="wallpaperDropzone">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="stroke: var(--accent-primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <div>
+                <div style="font-weight: 600; font-size: 14px; color: var(--text-primary);">Click or drag & drop wallpaper image</div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Supports PNG, JPG, WEBP, GIF (stored locally)</div>
+              </div>
+              <input type="file" id="wallpaperFileInput" accept="image/*" style="display: none;" />
+            </div>
+
+            <!-- Custom URL Input -->
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">Or enter Image URL</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="url" id="wallpaperUrlInput" class="form-input" placeholder="https://images.unsplash.com/..." />
+                <button type="button" class="btn-primary" id="btnApplyWallpaperUrl" style="white-space: nowrap;">Apply URL</button>
+              </div>
+            </div>
+
+            <!-- Custom Color Picker -->
+            <div class="slider-control-row">
+              <label>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 0 0 0-20"></path></svg>
+                Custom Solid Background Color
+              </label>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="color" id="wallpaperColorPicker" value="#12141a" style="cursor: pointer; width: 36px; height: 32px; border: none; border-radius: 6px; background: transparent;" />
+                <button type="button" class="btn-secondary" id="btnApplyCustomColor" style="padding: 4px 10px; font-size: 12px;">Set Color</button>
+              </div>
+            </div>
+
+            <!-- Reset to Default Button -->
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-secondary" id="btnResetWallpaper" style="font-size: 12px;">Reset to Default Dynamic Wallpaper</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Theme Accents & Dark/Light -->
+        <div class="wallpaper-tab-pane hidden" id="tabThemeAccents">
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+            Choose system glassmorphism accent palette:
+          </p>
+          <div class="theme-options-grid">
+            <div class="theme-card selected" data-theme-val="macos">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #0a84ff, #5e5ce6);"></span>
+              <span class="theme-name">macOS Dark</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="light">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #0071e3, #60a5fa); border: 1px solid #cbd5e1;"></span>
+              <span class="theme-name">macOS Light</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="macos-sequoia">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #e879f9, #f43f5e);"></span>
+              <span class="theme-name">macOS Sequoia</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="macos-graphite">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #1c1c1e, #8e8e93);"></span>
+              <span class="theme-name">macOS Graphite</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="cyberpunk">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #ff007f, #00f0ff);"></span>
+              <span class="theme-name">Cyberpunk</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="minimal">
+              <span class="theme-preview-dot" style="background: #111111; border: 1px solid #444;"></span>
+              <span class="theme-name">Minimal</span>
+            </div>
+
+            <div class="theme-card" data-theme-val="sunset">
+              <span class="theme-preview-dot" style="background: linear-gradient(135deg, #fb923c, #f43f5e);"></span>
+              <span class="theme-name">Sunset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: Dynamic Cycling & Background Blur/Dim -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <!-- Auto-Cycle Wallpapers -->
+          <div class="slider-control-row">
+            <label>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+              Auto-Cycle Wallpapers
+            </label>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <select id="wallpaperCycleIntervalSelect" class="form-select" style="width: auto; padding: 4px 8px; font-size: 12px;">
+                <option value="off">Off (Manual)</option>
+                <option value="60">Every 1 Minute</option>
+                <option value="300">Every 5 Minutes</option>
+                <option value="900">Every 15 Minutes</option>
+                <option value="3600">Every Hour</option>
+                <option value="startup">On Every New Tab</option>
+              </select>
+              <button type="button" class="btn-secondary" id="btnNextWallpaperNow" style="padding: 4px 10px; font-size: 12px; white-space: nowrap;">Cycle Next</button>
+            </div>
+          </div>
+
+          <!-- Background Blur & Dim -->
+          <div class="slider-control-row">
+            <label>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+              Background Dimming (<span id="labelWallpaperDim">0%</span>)
+            </label>
+            <input type="range" id="sliderWallpaperDim" min="0" max="80" value="0" step="5" />
+          </div>
+
+          <div class="slider-control-row">
+            <label>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"></path></svg>
+              Background Blur (<span id="labelWallpaperBlur">0px</span>)
+            </label>
+            <input type="range" id="sliderWallpaperBlur" min="0" max="30" value="0" step="2" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; padding: 14px 24px; border-top: 1px solid var(--border-subtle); background: var(--bg-modal);">
+        <button class="btn-primary modal-close" data-modal="modalTheme">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Desktop Item & Replace Icon -->
+  <div class="modal-overlay" id="modalEditDesktopItem">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editDesktopItemModalTitle">Edit Desktop Shortcut</h3>
+        <button class="icon-btn modal-close" data-modal="modalEditDesktopItem">&times;</button>
+      </div>
+      <form id="formEditDesktopItem">
+        <input type="hidden" id="editDesktopItemId" />
+        
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px; padding: 12px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-subtle);">
+          <div class="desktop-icon-img-wrap" id="previewDesktopIconWrap" style="width: 56px; height: 56px;">
+            <img id="previewDesktopIconImg" class="desktop-icon-img" src="" style="display: none;" />
+            <div id="previewDesktopIconEmoji" class="desktop-icon-emoji" style="display: none;">🌐</div>
+            <div id="previewDesktopIconSvg" class="desktop-icon-svg-wrap" style="display: none;"></div>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; font-size: 14px; color: var(--text-primary);" id="previewDesktopTitleLabel">Shortcut Preview</div>
+            <div style="font-size: 12px; color: var(--text-secondary);" id="previewDesktopUrlLabel">https://example.com</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Title / Name *</label>
+          <input type="text" id="editDesktopTitleInput" class="form-input" placeholder="e.g. Google AI Studio, Macintosh HD" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">URL or Action *</label>
+          <input type="text" id="editDesktopUrlInput" class="form-input" placeholder="https://..." required />
+        </div>
+
+        <!-- Replace Icon Section -->
+        <div class="form-group">
+          <label class="form-label">Replace Icon</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <input type="text" id="editDesktopIconUrlInput" class="form-input" placeholder="Custom Icon Image URL..." />
+            <button type="button" class="btn-secondary" id="btnUploadDesktopIconFile" style="white-space: nowrap;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Upload
+            </button>
+            <input type="file" id="desktopIconFileInput" accept="image/*" style="display: none;" />
+          </div>
+
+          <!-- Preset Icon Glyphs -->
+          <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 6px;">Or choose a macOS preset symbol:</div>
+          <div class="preset-icons-grid" id="presetIconsGrid">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: space-between; margin-top: 16px;">
+          <button type="button" class="btn-secondary danger" id="btnDeleteDesktopItem">Delete Shortcut</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-secondary modal-close" data-modal="modalEditDesktopItem">Cancel</button>
+            <button type="submit" class="btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Save Session Modal -->
+  <div class="modal-overlay" id="modalSaveSession">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Save Open Tabs Session Snapshot</h3>
+        <button class="icon-btn modal-close" data-modal="modalSaveSession">&times;</button>
+      </div>
+      <form id="formSaveSession">
+        <div class="form-group">
+          <label class="form-label" for="sessionNameInput">Session Name *</label>
+          <input type="text" id="sessionNameInput" class="form-input" placeholder="e.g., Morning Dev Sprint" required />
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+          All currently open tabs will be captured into a snapshot you can restore anytime in 1 click.
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalSaveSession">Cancel</button>
+          <button type="submit" class="btn-primary">Save Session Snapshot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Batch Save Modal -->
+  <div class="modal-overlay" id="modalBatchSaveBookmark">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="batchModalTitle">Batch Action</h3>
+        <button class="icon-btn modal-close" data-modal="modalBatchSaveBookmark">&times;</button>
+      </div>
+      <form id="formBatchSaveBookmark">
+        <div class="form-group">
+          <label class="form-label">Save Selected Tabs as Bookmarks</label>
+          <select id="batchBookmarkCategory" class="form-select">
+            <option value="desktop">Desktop</option>
+            <option value="work">Work</option>
+            <option value="docs">Docs & Learning</option>
+            <option value="tools">Tools</option>
+            <option value="dev">Dev & Code</option>
+            <option value="personal">Personal</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalBatchSaveBookmark">Cancel</button>
+          <button type="submit" class="btn-primary">Save All as Bookmarks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Bulk Tab Organization into Desktop Folder (3.2) -->
+  <div class="modal-overlay" id="modalBatchSaveToFolder">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+          <h3 class="modal-title">Save Selected Tabs to Desktop Folder</h3>
+        </div>
+        <button class="icon-btn modal-close" data-modal="modalBatchSaveToFolder">&times;</button>
+      </div>
+      <form id="formBatchSaveToFolder">
+        <!-- Tabs Preview Banner / Strip -->
+        <div class="batch-folder-preview-box">
+          <div class="batch-folder-preview-header">
+            <span style="font-weight: 600; color: var(--text-primary);" id="batchFolderTabsCountText">0 Tabs Selected</span>
+            <span style="font-size: 11.5px; color: var(--text-secondary);">Group into a Desktop Folder in 1 step</span>
+          </div>
+          <div class="batch-folder-tabs-list" id="batchFolderTabsList">
+            <!-- Populated dynamically with favicons and tab titles -->
+          </div>
+        </div>
+
+        <!-- Target Mode Selection (New Folder vs Existing Folder) -->
+        <div class="form-group" style="margin-bottom: 12px;">
+          <div class="segmented-control" id="batchFolderTargetSegmented">
+            <button type="button" class="segmented-btn active" id="btnModeNewDesktopFolder" data-mode="new">Create New Folder</button>
+            <button type="button" class="segmented-btn" id="btnModeExistingDesktopFolder" data-mode="existing">Add to Existing Folder</button>
+          </div>
+        </div>
+
+        <!-- Mode 1: Create New Folder Pane -->
+        <div id="paneNewDesktopFolder">
+          <div class="form-group" style="margin-bottom: 8px;">
+            <label class="form-label" for="batchNewFolderNameInput">Folder Name *</label>
+            <input type="text" id="batchNewFolderNameInput" class="form-input" placeholder="e.g., Research Sprint, Project Resources" required autofocus />
+          </div>
+
+          <!-- Smart Suggestions Pills -->
+          <div class="form-group" style="margin-top: 4px; margin-bottom: 12px;">
+            <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 6px;">Smart Name Suggestions:</div>
+            <div class="suggestion-chips-row" id="batchFolderSmartSuggestions">
+              <!-- Generated dynamically based on selected tabs -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Existing Folder Pane -->
+        <div id="paneExistingDesktopFolder" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="batchExistingFolderSelect">Select Desktop Folder *</label>
+            <select id="batchExistingFolderSelect" class="form-select">
+              <!-- Populated dynamically with state.bookmarks folders -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Options & Actions -->
+        <div class="form-group" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+            <input type="checkbox" id="checkCloseTabsAfterFolderSave" style="accent-color: var(--accent-primary);" />
+            <span>Close selected tabs from browser after saving (free up memory)</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+            <input type="checkbox" id="checkOpenFolderAfterSave" checked style="accent-color: var(--accent-primary);" />
+            <span>Open the folder window immediately on desktop</span>
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalBatchSaveToFolder">Cancel</button>
+          <button type="submit" class="btn-primary" id="btnSubmitBatchFolder">Save to Desktop Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: Import Bookmarks -->
+  <div class="modal-overlay" id="modalImportBookmarks">
+    <div class="modal-container" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Import Bookmarks</h3>
+        <button class="icon-btn modal-close" data-modal="modalImportBookmarks">&times;</button>
+      </div>
+      <form id="formImportBookmarks">
+        <div class="form-group">
+          <label class="form-label">Paste URLs or HTML bookmark content</label>
+          <textarea id="importPasteInput" class="form-input" rows="4" placeholder="Paste URLs (one per line) or exported bookmark text..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Category</label>
+          <select id="importCategorySelect" class="form-select">
+            <option value="desktop">Desktop</option>
+            <option value="work">Work</option>
+            <option value="docs">Docs & Learning</option>
+            <option value="tools">Tools</option>
+            <option value="dev">Dev & Code</option>
+            <option value="personal" selected>Personal</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn-secondary modal-close" data-modal="modalImportBookmarks">Cancel</button>
+          <button type="submit" class="btn-primary" id="btnSubmitImport">Import Bookmarks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Install Unpacked Extension Guide -->
+  <div class="modal-overlay" id="modalInstallGuide">
+    <div class="modal-container" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Install as Chrome Extension</h3>
+        <button class="icon-btn modal-close" data-modal="modalInstallGuide">&times;</button>
+      </div>
+      <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; display: flex; flex-direction: column; gap: 8px;">
+        <p>1. Open Chrome and go to <code>chrome://extensions</code> in your address bar.</p>
+        <p>2. Enable <strong>Developer mode</strong> using the toggle switch in the top right corner.</p>
+        <p>3. Click <strong>Load unpacked</strong> and select this workspace project folder.</p>
+        <p>4. Open a new tab to see your brand new macOS ZenSpace desktop!</p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+        <button class="btn-primary modal-close" data-modal="modalInstallGuide">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Native macOS Style Context Menus -->
+  <!-- Context Menu for Desktop Background -->
+  <div class="macos-context-menu" id="desktopContextMenu">
+    <div class="context-item" id="ctxNewDesktopFolder">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+      <span>New Folder</span>
+      <span class="ctx-shortcut">⇧⌘F</span>
+    </div>
+    <div class="context-item" id="ctxNewDesktopShortcut">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>New Desktop Shortcut...</span>
+      <span class="ctx-shortcut">⇧⌘N</span>
+    </div>
+    <div class="context-divider"></div>
+    <div class="context-item has-submenu" id="ctxIconSizeParent">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>Icon Size</span>
+      <span class="ctx-arrow">›</span>
+      <div class="context-submenu" id="ctxIconSizeSubmenu">
+        <div class="context-item" data-icon-size="small"><span>Small (48px)</span><span class="ctx-check" id="checkSizeSmall"></span></div>
+        <div class="context-item selected" data-icon-size="medium"><span>Medium (64px)</span><span class="ctx-check" id="checkSizeMedium">✓</span></div>
+        <div class="context-item" data-icon-size="large"><span>Large (80px)</span><span class="ctx-check" id="checkSizeLarge"></span></div>
+        <div class="context-item" data-icon-size="huge"><span>Extra Large (96px)</span><span class="ctx-check" id="checkSizeHuge"></span></div>
+      </div>
+    </div>
+    <div class="context-item has-submenu" id="ctxGridSpacingParent">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg>
+      <span>Grid Spacing</span>
+      <span class="ctx-arrow">›</span>
+      <div class="context-submenu" id="ctxGridSpacingSubmenu">
+        <div class="context-item" data-grid-spacing="compact"><span>Compact Grid (80px)</span><span class="ctx-check" id="checkGridCompact"></span></div>
+        <div class="context-item selected" data-grid-spacing="normal"><span>Standard Grid (105px)</span><span class="ctx-check" id="checkGridNormal">✓</span></div>
+        <div class="context-item" data-grid-spacing="relaxed"><span>Relaxed Grid (130px)</span><span class="ctx-check" id="checkGridRelaxed"></span></div>
+      </div>
+    </div>
+    <div class="context-item" id="ctxCleanUpDesktop">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+      <span>Clean Up by Name</span>
+    </div>
+    <div class="context-item" id="ctxSnapToGrid">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3H3v18h18V3z"></path><path d="M9 3v18"></path><path d="M15 3v18"></path><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>
+      <span>Snap All Icons to Grid</span>
+    </div>
+    <div class="context-item has-submenu" id="ctxAddSystemIconParent">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      <span>Add System Icon to Dock</span>
+      <span class="ctx-arrow">›</span>
+      <div class="context-submenu" id="ctxAddSystemIconSubmenu">
+        <div class="context-item" id="ctxAddDockHistory"><span>History</span></div>
+        <div class="context-item" id="ctxAddDockExtensions"><span>Extensions</span></div>
+        <div class="context-item" id="ctxAddDockDownloads"><span>Downloads</span></div>
+      </div>
+    </div>
+    <div class="context-divider"></div>
+    <div class="context-item" id="ctxNextWallpaper">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+      <span>Next Wallpaper</span>
+      <span class="ctx-shortcut">⌥⌘W</span>
+    </div>
+    <div class="context-item" id="ctxChangeWallpaper">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+      <span>Change Wallpaper & Appearance...</span>
+    </div>
+    <div class="context-divider"></div>
+    <div class="context-item" id="ctxNewBookmark">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+      <span>New Bookmark in Finder...</span>
+      <span class="ctx-shortcut">⌘N</span>
+    </div>
+  </div>
+
+  <!-- Context Menu for Specific Desktop & Bookmark Items -->
+  <div class="macos-context-menu" id="desktopItemContextMenu">
+    <div class="context-item" id="ctxItemOpen">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      <span id="ctxItemOpenLabel">Open</span>
+      <span class="ctx-shortcut">↵</span>
+    </div>
+    <div class="context-item" id="ctxItemOpenNewTab">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      <span>Open in New Tab</span>
+      <span class="ctx-shortcut">⌘Click</span>
+    </div>
+    <div class="context-item" id="ctxItemCopyUrl">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span>Copy URL</span>
+      <span class="ctx-shortcut">⌘C</span>
+    </div>
+    <div class="context-divider"></div>
+    <div class="context-item" id="ctxItemEdit">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      <span>Edit Bookmark...</span>
+      <span class="ctx-shortcut">⌘E</span>
+    </div>
+    <div class="context-item" id="ctxItemChangeIcon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+      <span>Change Icon & Emblems...</span>
+      <span class="ctx-shortcut">⌘I</span>
+    </div>
+    <div class="context-item" id="ctxItemMoveFolder">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><polyline points="12 11 12 17 9 14 12 17 15 14"></polyline></svg>
+      <span>Move to Folder...</span>
+      <span class="ctx-shortcut">⌘M</span>
+    </div>
+    <div class="context-item" id="ctxItemPinToDock">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+      <span id="ctxItemPinToDockLabel">Keep in Dock</span>
+    </div>
+    <div class="context-item" id="ctxItemToggleDesktop">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      <span id="ctxItemToggleDesktopLabel">Add to Desktop</span>
+    </div>
+    <div class="context-item" id="ctxItemSnapGrid">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3H3v18h18V3z"></path><path d="M9 3v18"></path><path d="M15 3v18"></path><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>
+      <span>Snap to Grid</span>
+    </div>
+    <div class="context-item-folder-color-section" id="ctxFolderColorWrap" style="display: none; padding: 6px 10px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); margin: 4px 0;">
+      <div style="font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">Folder Color</div>
+      <div class="folder-color-grid" id="ctxFolderColorGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+        <button type="button" class="folder-color-dot" data-color="blue" style="background: linear-gradient(135deg, #38bdf8, #0284c7);" title="macOS Blue"></button>
+        <button type="button" class="folder-color-dot" data-color="purple" style="background: linear-gradient(135deg, #c084fc, #9333ea);" title="Tahoe Purple"></button>
+        <button type="button" class="folder-color-dot" data-color="green" style="background: linear-gradient(135deg, #34d399, #059669);" title="Emerald Green"></button>
+        <button type="button" class="folder-color-dot" data-color="orange" style="background: linear-gradient(135deg, #fb923c, #ea580c);" title="Sunset Orange"></button>
+        <button type="button" class="folder-color-dot" data-color="red" style="background: linear-gradient(135deg, #fb7185, #e11d48);" title="Ruby Rose"></button>
+        <button type="button" class="folder-color-dot" data-color="graphite" style="background: linear-gradient(135deg, #94a3b8, #475569);" title="Graphite Slate"></button>
+        <button type="button" class="folder-color-dot" data-color="gold" style="background: linear-gradient(135deg, #fbbf24, #d97706);" title="Amber Gold"></button>
+        <button type="button" class="folder-color-dot" data-color="cyan" style="background: linear-gradient(135deg, #2dd4bf, #0d9488);" title="Aqua Cyan"></button>
+      </div>
+    </div>
+    <div class="context-divider" id="ctxFolderDivider" style="display:none;"></div>
+    <div class="context-item danger" id="ctxItemDelete">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      <span>Move to Trash</span>
+      <span class="ctx-shortcut">⌘⌫</span>
+    </div>
+  </div>
+
+  <!-- Context Menu for Dock Items (System & Pinned Items) -->
+  <div class="macos-context-menu" id="dockItemContextMenu">
+    <div class="context-item" id="ctxDockOpen">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      <span id="ctxDockOpenLabel">Open</span>
+    </div>
+    <div class="context-item" id="ctxDockOpenNewTab">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      <span>Open in New Tab</span>
+    </div>
+    <div class="context-item" id="ctxDockEdit">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      <span>Get Info & Replace Icon...</span>
+    </div>
+    <div class="context-divider"></div>
+    <div class="context-item danger" id="ctxDockRemove">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      <span>Remove from Dock</span>
+    </div>
+    <div class="context-item" id="ctxDockReset">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+      <span>Reset Dock Layout</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main JavaScript Module -->
+  <script type="module" src="newtab.js"></script>
+  <script type="module" src="desktop-os.js"></script>
+
+  <!-- Spotlight Search Overlay (Unified Command Bar ⌘K) -->
+  <div class="spotlight-overlay hidden" id="spotlightOverlay">
+    <div class="spotlight-window" id="spotlightWindow">
+      <!-- Spotlight Header with Search Box & Mode Scope -->
+      <div class="spotlight-header">
+        <div class="spotlight-input-wrapper">
+          <div class="spotlight-icon-wrap">
+            <svg class="spotlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <span class="spotlight-scope-badge hidden" id="spotlightScopeBadge">#tabs</span>
+          <input type="text" id="spotlightInput" class="spotlight-input" placeholder="Search tabs, bookmarks, sessions, actions... (or type #, @, $, >)" autocomplete="off" spellcheck="false" />
+          <button class="spotlight-clear-btn hidden" id="spotlightClearBtn" title="Clear input (Esc)" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        
+        <!-- Filter Scope Bar -->
+        <div class="spotlight-filter-bar" id="spotlightFilterBar">
+          <button class="spotlight-filter-chip active" data-filter="all" type="button">
+            <span>All</span>
+          </button>
+          <button class="spotlight-filter-chip" data-filter="tabs" type="button">
+            <span class="filter-prefix">#</span><span>Open Tabs</span>
+          </button>
+          <button class="spotlight-filter-chip" data-filter="bookmarks" type="button">
+            <span class="filter-prefix">@</span><span>Bookmarks & Folders</span>
+          </button>
+          <button class="spotlight-filter-chip" data-filter="sessions" type="button">
+            <span class="filter-prefix">$</span><span>Saved Sessions</span>
+          </button>
+          <button class="spotlight-filter-chip" data-filter="actions" type="button">
+            <span class="filter-prefix">&gt;</span><span>Actions & System</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Master-Detail Body -->
+      <div class="spotlight-body" id="spotlightBody">
+        <!-- Results Column (Left) -->
+        <div class="spotlight-results" id="spotlightResults">
+          <!-- Dynamic results rendered here -->
+        </div>
+
+        <!-- Live Preview Inspector Column (Right) -->
+        <div class="spotlight-preview" id="spotlightPreview">
+          <!-- Dynamic inspector preview rendered here -->
+        </div>
+      </div>
+
+      <!-- Footer with Quick Navigation Shortcuts -->
+      <div class="spotlight-footer">
+        <div class="spotlight-footer-left">
+          <span class="spotlight-hint"><kbd class="mac-kbd">↑</kbd><kbd class="mac-kbd">↓</kbd> Navigate</span>
+          <span class="spotlight-hint"><kbd class="mac-kbd">↵</kbd> Open / Run</span>
+          <span class="spotlight-hint"><kbd class="mac-kbd">⌘↵</kbd> New Tab</span>
+          <span class="spotlight-hint"><kbd class="mac-kbd">Esc</kbd> Close</span>
+        </div>
+        <div class="spotlight-footer-right" id="spotlightResultCount">
+          Spotlight Command Bar
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

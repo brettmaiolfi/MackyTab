@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ZenSpace MackyTab",
+  "version": "1.0",
+  "description": "macOS Desktop New Tab dashboard with real-time bookmark grid, open tabs manager, session saver, unified search, Spotlight command palette, and customizable themes.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "tabs",
+    "bookmarks",
+    "storage"
+  ],
+  "action": {
+    "default_title": "ZenSpace MackyTab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
